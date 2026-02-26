@@ -2,7 +2,8 @@
 #include <vector>
 #include <iomanip>
 #include <windows.h>
-#include <conio.h>
+#include <conio.h> 
+ 
 using namespace std;
 int** A = nullptr;
 int** B = nullptr;
@@ -198,6 +199,8 @@ void MosMatz() {
 void AyudaMatz() {
     system("cls");
 
+    
+    system("start \"\" \"..\\manual_general.pdf\"");
 
     cout << "Presione ENTER para volver al menu...";
     cin.ignore();
@@ -347,6 +350,7 @@ void MosMatzRES() {
 void AyudaMatzRES() {
     system("cls");
 
+    system("start \"\" \"..\\manual_general.pdf\"");
 
     cout << "Presione ENTER para volver al menu...";
     cin.ignore();
@@ -531,6 +535,7 @@ void MosMatzMULT() {
 void AyudaMatzMULT() {
     system("cls");
 
+    system("start \"\" \"..\\manual_general.pdf\"");
 
     cout << "Presione ENTER para volver al menu...";
     cin.ignore();
@@ -588,7 +593,9 @@ void multiplicacionMatrices() {
 void ayudaPDF() {
     system("cls");
     cout << "AYUDA" << endl;
-    // colocar que son las matrices
+    
+    system("start \"\" \"..\\manual_general.pdf\"");
+
     cout << "Presione ENTER para volver al menu...";
     cin.ignore();
     cin.get();
