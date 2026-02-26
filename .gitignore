@@ -1,0 +1,10 @@
+.vs/
+x64/
+Debug/
+*.obj
+*.exe
+*.log
+*.pdb
+*.ilk
+*.tlog
+*.lastbuildstate

@@ -4,6 +4,11 @@
 #include <windows.h>
 #include <conio.h>
 using namespace std;
+int** A = nullptr;
+int** B = nullptr;
+int** R = nullptr;
+int filasA = 0, columnasA = 0;
+int filasB = 0, columnasB = 0;
 
 void color(int c) {
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), c);
@@ -101,6 +106,11 @@ void mostrarMatriz(int** matriz, int filas, int columnas) {
 //CARACTERISTICA MATRIZ A
 void carMatA() {
     system("cls");
+    cout << "CARACTERISTICAS MATRIZ A\n";
+    cout << "Filas: ";
+    cin >> filasA;
+    cout << "Columnas: ";
+    cin >> columnasA;
 
 
     cout << "Presione ENTER para volver al menu...";
@@ -112,6 +122,11 @@ void carMatA() {
 //CARACTERISTICA MATRIZ B
 void carMatB() {
     system("cls");
+    cout << "CARACTERISTICAS MATRIZ B\n";
+    cout << "Filas: ";
+    cin >> filasB;
+    cout << "Columnas: ";
+    cin >> columnasB;
 
 
     cout << "Presione ENTER para volver al menu...";
@@ -121,22 +136,62 @@ void carMatB() {
 
 //INGRESO DE MATRICES
 void IngMatz() {
-    system("cls");
+    if (filasA == 0 || filasB == 0) {
+        cout << "Primero debe ingresar las caracteristicas.\n";
+        system("pause");
+        return;
+    }
 
+    A = new int* [filasA];
+    for (int i = 0; i < filasA; i++)
+        A[i] = new int[columnasA];
 
-    cout << "Presione ENTER para volver al menu...";
-    cin.ignore();
-    cin.get();
+    B = new int* [filasB];
+    for (int i = 0; i < filasB; i++)
+        B[i] = new int[columnasB];
+
+    cout << "Ingrese datos de matriz A:\n";
+    for (int i = 0; i < filasA; i++)
+        for (int j = 0; j < columnasA; j++) {
+            cout << "A[" << i << "][" << j << "]: ";
+            cin >> A[i][j];
+        }
+
+    cout << "Ingrese datos de matriz B:\n";
+    for (int i = 0; i < filasB; i++)
+        for (int j = 0; j < columnasB; j++) {
+            cout << "B[" << i << "][" << j << "]: ";
+            cin >> B[i][j];
+        }
+
+    system("pause");
 }
 
 //MOSTRAR MATRICES
 void MosMatz() {
     system("cls");
 
+    if (filasA != filasB || columnasA != columnasB) {
+        cout << "No se pueden sumar. Dimensiones diferentes.\n";
+        system("pause");
+        return;
+    }
 
-    cout << "Presione ENTER para volver al menu...";
-    cin.ignore();
-    cin.get();
+    cout << "MATRIZ A\n";
+    mostrarMatriz(A, filasA, columnasA);
+
+    cout << "\nMATRIZ B\n";
+    mostrarMatriz(B, filasB, columnasB);
+
+    cout << "\nSUMA:\n";
+    for (int i = 0; i < filasA; i++) {
+        for (int j = 0; j < columnasA; j++) {
+            cout << A[i][j] + B[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    system("pause");
 }
 
 //AYUDA DE SUMA DE MATRICES
@@ -200,6 +255,11 @@ void sumaMatrices() {
 //CARACTERISTICA MATRIZ A - RESTA
 void carMatARES() {
     system("cls");
+    cout << "CARACTERISTICAS MATRIZ A\n";
+    cout << "Filas: ";
+    cin >> filasA;
+    cout << "Columnas: ";
+    cin >> columnasA;
 
 
     cout << "Presione ENTER para volver al menu...";
@@ -211,6 +271,11 @@ void carMatARES() {
 //CARACTERISTICA MATRIZ B - RESTA
 void carMatBRES() {
     system("cls");
+    cout << "CARACTERISTICAS MATRIZ B\n";
+    cout << "Filas: ";
+    cin >> filasB;
+    cout << "Columnas: ";
+    cin >> columnasB;
 
 
     cout << "Presione ENTER para volver al menu...";
@@ -221,21 +286,61 @@ void carMatBRES() {
 //INGRESO DE MATRICES - RESTA
 void IngMatzRES() {
     system("cls");
+    if (filasA == 0 || filasB == 0) {
+        cout << "Primero debe ingresar las caracteristicas.\n";
+        system("pause");
+        return;
+    }
 
+    A = new int* [filasA];
+    for (int i = 0; i < filasA; i++)
+        A[i] = new int[columnasA];
 
-    cout << "Presione ENTER para volver al menu...";
-    cin.ignore();
-    cin.get();
+    B = new int* [filasB];
+    for (int i = 0; i < filasB; i++)
+        B[i] = new int[columnasB];
+
+    cout << "Ingrese datos de matriz A:\n";
+    for (int i = 0; i < filasA; i++)
+        for (int j = 0; j < columnasA; j++) {
+            cout << "A[" << i << "][" << j << "]: ";
+            cin >> A[i][j];
+        }
+
+    cout << "Ingrese datos de matriz B:\n";
+    for (int i = 0; i < filasB; i++)
+        for (int j = 0; j < columnasB; j++) {
+            cout << "B[" << i << "][" << j << "]: ";
+            cin >> B[i][j];
+        }
+
+    system("pause");
 }
 
 //MOSTRAR MATRICES - RESTA
 void MosMatzRES() {
     system("cls");
+    if (filasA != filasB || columnasA != columnasB) {
+        cout << "No se pueden restar. Dimensiones diferentes.\n";
+        system("pause");
+        return;
+    }
 
+    cout << "MATRIZ A\n";
+    mostrarMatriz(A, filasA, columnasA);
 
-    cout << "Presione ENTER para volver al menu...";
-    cin.ignore();
-    cin.get();
+    cout << "\nMATRIZ B\n";
+    mostrarMatriz(B, filasB, columnasB);
+
+    cout << "\nRESTA:\n";
+    for (int i = 0; i < filasA; i++) {
+        for (int j = 0; j < columnasA; j++) {
+            cout << A[i][j] - B[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    system("pause");
 }
 
 //AYUDA DE RESTA DE MATRICES - RESTA
@@ -300,9 +405,13 @@ void restaMatrices() {
 //CARACTERISTICA MATRIZ A - MULTIPLICACION 
 void carMatAMULT() {
     system("cls");
+    cout << "CARACTERISTICAS MATRIZ A\n";
+    cout << "Filas: ";
+    cin >> filasA;
+    cout << "Columnas: ";
+    cin >> columnasA;
 
-
-    cout << "Presione ENTER para volver al menu...";
+    cout << "Presione ENTER para volver...";
     cin.ignore();
     cin.get();
 
@@ -311,31 +420,111 @@ void carMatAMULT() {
 //CARACTERISTICA MATRIZ B - MULTIPLICACION
 void carMatBMULT() {
     system("cls");
+    cout << "CARACTERISTICAS MATRIZ B\n";
+    cout << "Filas: ";
+    cin >> filasB;
+    cout << "Columnas: ";
+    cin >> columnasB;  
 
-
-    cout << "Presione ENTER para volver al menu...";
+    cout << "Presione ENTER para volver...";
     cin.ignore();
     cin.get();
+
 }
 
 //INGRESO DE MATRICES - MULTIPLICACION
 void IngMatzMULT() {
     system("cls");
+    if (filasA == 0 || columnasA == 0 || filasB == 0 || columnasB == 0) {
+        cout << "Primero debe ingresar las caracteristicas de ambas matrices.\n";
+        system("pause");
+        return;
+    }
 
+    if (columnasA != filasB) {
+        cout << "No se pueden multiplicar.\n";
+        cout << "Columnas de A debe ser igual a Filas de B.\n";
+        system("pause");
+        return;
+    }
 
-    cout << "Presione ENTER para volver al menu...";
-    cin.ignore();
-    cin.get();
+    // Liberar memoria anterior si existe
+    if (A != nullptr) {
+        for (int i = 0; i < filasA; i++)
+            delete[] A[i];
+        delete[] A;
+    }
+
+    if (B != nullptr) {
+        for (int i = 0; i < filasB; i++)
+            delete[] B[i];
+        delete[] B;
+    }
+
+    // Crear memoria
+    A = new int* [filasA];
+    for (int i = 0; i < filasA; i++)
+        A[i] = new int[columnasA];
+
+    B = new int* [filasB];
+    for (int i = 0; i < filasB; i++)
+        B[i] = new int[columnasB];
+
+    cout << "Ingrese datos de matriz A:\n";
+    for (int i = 0; i < filasA; i++)
+        for (int j = 0; j < columnasA; j++) {
+            cout << "A[" << i << "][" << j << "]: ";
+            cin >> A[i][j];
+        }
+
+    cout << "\nIngrese datos de matriz B:\n";
+    for (int i = 0; i < filasB; i++)
+        for (int j = 0; j < columnasB; j++) {
+            cout << "B[" << i << "][" << j << "]: ";
+            cin >> B[i][j];
+        }
+
+    system("pause");
 }
 
 //MOSTRAR MATRICES - MULTIPLICACION
 void MosMatzMULT() {
     system("cls");
+    if (columnasA != filasB) {
+        cout << "No se pueden multiplicar las matrices.\n";
+        system("pause");
+        return;
+    }
 
+    // Liberar resultado anterior
+    if (R != nullptr) {
+        for (int i = 0; i < filasA; i++)
+            delete[] R[i];
+        delete[] R;
+    }
 
-    cout << "Presione ENTER para volver al menu...";
-    cin.ignore();
-    cin.get();
+    R = new int* [filasA];
+    for (int i = 0; i < filasA; i++)
+        R[i] = new int[columnasB];
+
+    for (int i = 0; i < filasA; i++) {
+        for (int j = 0; j < columnasB; j++) {
+            R[i][j] = 0;
+            for (int k = 0; k < columnasA; k++) {
+                R[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+
+    cout << "\nMATRIZ RESULTADO:\n";
+    for (int i = 0; i < filasA; i++) {
+        for (int j = 0; j < columnasB; j++) {
+            cout << R[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    system("pause");
 }
 
 //AYUDA DE MULTIPLICACION DE MATRICES - MULTIPLICACION
