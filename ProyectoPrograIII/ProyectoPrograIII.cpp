@@ -210,18 +210,32 @@ void AyudaMatz() {
 //SUMA DE MATRICES
 void sumaMatrices() {
     system("cls");
-    int opSum;
+    int opSum; 
     do {
         system("cls");
-        cout << "____________ Submenu Suma de Matrices _____________" << endl;
-        cout << "1. Ingrese  caracteristicas de matriz A" << endl;
-        cout << "2. Ingrese caracteristicas de matriz  B" << endl;
-        cout << "3. Ingreso de Matrices" << endl;
-        cout << "4. Mostrar Matrices" << endl;
-        cout << "5. Ayuda Suma de Matrices" << endl;
-        cout << "6. Salida." << endl;
-        cout << "Opcion: ";
-        cin >> opSum;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(14);
+        cout << setw(72) << "SUBMENU SUMA DE MATRICES" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(15);
+        cout << setw(58) << "1. Ingrese caracteristicas de matriz A" << endl;
+        cout << setw(58) << "2. Ingrese caracteristicas de matriz B" << endl;
+        cout << setw(42) << "3. Ingreso de Matrices" << endl;
+        cout << setw(39) << "4. Mostrar Matrices" << endl;
+        cout << setw(45) << "5. Ayuda Suma de Matrices" << endl;
+        cout << setw(29) << "6. Salida" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(9);
+        cout << setw(55) << "Opcion: ";
+        color(15);
+        cin >> opSum;   
 
         switch (opSum) {
         case 1:
@@ -363,14 +377,28 @@ void restaMatrices() {
     int opRes;
     do {
         system("cls");
-        cout << "____________ Submenu Resta de Matrices _____________" << endl;
-        cout << "1. Ingrese  caracteristicas de matriz A" << endl;
-        cout << "2. Ingrese caracteristicas de matriz  B" << endl;
-        cout << "3. Ingreso de Matrices" << endl;
-        cout << "4. Mostrar Matrices" << endl;
-        cout << "5. Ayuda Resta de Matrices" << endl;
-        cout << "6. Salida." << endl;
-        cout << "Opcion: ";
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(14);
+        cout << setw(72) << "SUBMENU RESTA DE MATRICES" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(15);
+        cout << setw(58) << "1. Ingrese caracteristicas de matriz A" << endl;
+        cout << setw(58) << "2. Ingrese caracteristicas de matriz B" << endl;
+        cout << setw(42) << "3. Ingreso de Matrices" << endl;
+        cout << setw(39) << "4. Mostrar Matrices" << endl;
+        cout << setw(46) << "5. Ayuda Resta de Matrices" << endl;
+        cout << setw(29) << "6. Salida" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(9);
+        cout << setw(55) << "Opcion: ";
+        color(15);
         cin >> opRes;
 
         switch (opRes) {
@@ -519,6 +547,11 @@ void MosMatzMULT() {
             }
         }
     }
+    cout << "MATRIZ A:\n";
+    mostrarMatriz(A, filasA, columnasA);
+
+    cout << "\nMATRIZ B:\n";
+    mostrarMatriz(B, filasB, columnasB);
 
     cout << "\nMATRIZ RESULTADO:\n";
     for (int i = 0; i < filasA; i++) {
@@ -548,14 +581,28 @@ void multiplicacionMatrices() {
     int opMult;
     do {
         system("cls");
-        cout << "____________ Submenu Multiplicacion de Matrices _____________" << endl;
-        cout << "1. Ingrese  caracteristicas de matriz A" << endl;
-        cout << "2. Ingrese caracteristicas de matriz  B" << endl;
-        cout << "3. Ingreso de Matrices" << endl;
-        cout << "4. Mostrar Matrices" << endl;
-        cout << "5. Ayuda Multiplicacion de Matrices" << endl;
-        cout << "6. Salida." << endl;
-        cout << "Opcion: ";
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(14);
+        cout << setw(72) << "SUBMENU MULTIPLICACION DE MATRICES" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(15);
+        cout << setw(58) << "1. Ingrese caracteristicas de matriz A" << endl;
+        cout << setw(58) << "2. Ingrese caracteristicas de matriz B" << endl;
+        cout << setw(42) << "3. Ingreso de Matrices" << endl;
+        cout << setw(39) << "4. Mostrar Matrices" << endl;
+        cout << setw(55) << "5. Ayuda multiplicacion de Matrices" << endl;
+        cout << setw(29) << "6. Salida" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(9);
+        cout << setw(55) << "Opcion: ";
+        color(15);
         cin >> opMult;
 
         switch (opMult) {
@@ -606,13 +653,27 @@ void menuPrincipal() {
 
     do {
         system("cls");
-        cout << "____________ MENU PRINCIPAL _____________" << endl;
-        cout << "1. Suma de matrices" << endl;
-        cout << "2. Resta de matrices" << endl;
-        cout << "3. Multiplicacion de matrices" << endl;
-        cout << "4. Ayuda" << endl;
-        cout << "5. Salir" << endl;
-        cout << "Opcion: ";
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(14);
+        cout << setw(66) << "MENU PRINCIPAL" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(15);
+        cout << setw(40) << "1. Suma de matrices" << endl;
+        cout << setw(41) << "2. Resta de matrices" << endl;
+        cout << setw(50) << "3. Multiplicacion de matrices" << endl;
+        cout << setw(29) << "4. Ayuda" << endl;
+        cout << setw(29) << "5. Salir" << endl;
+        color(11);
+        cout << "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::" << endl;
+        color(7);
+        cout << "************************************************************************************************************************" << endl;
+        color(9);
+        cout << setw(55) << "Opcion: ";
+        color(15);
         cin >> opcion;
 
         switch (opcion) {
